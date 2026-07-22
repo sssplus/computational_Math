@@ -1,0 +1,7 @@
+a=68
+b=584
+print(a,b)
+q=a//b
+r=a%b
+print(q,r)
+
