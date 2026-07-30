@@ -1,0 +1,55 @@
+import matplotlib.pyplot as plt
+from mpl_toolkits.mplot3d import Axes3D
+
+# Unpack the points into x, y, and z coordinates
+x_coords, y_coords, z_coords = zip(*points_3d)
+
+fig = plt.figure(figsize=(10, 7))
+ax = fig.add_subplot(111, projection='3d')
+
+# Plot the points
+ax.scatter(x_coords, y_coords, z_coords, c='r', marker='o')
+
+# Add labels
+ax.set_xlabel('X Axis')
+ax.set_ylabel('Y Axis')
+ax.set_zlabel('Z Axis')
+ax.set_title('3D Scatter Plot of Points')
+
+plt.show()
+
+
+
+
+def compound_interest1(P=50000,r=3.5,t=7,n=3):
+  A=P*(1+r/(n*100))**(n*t)
+  return A # The function should return A
+
+# Example usage:
+P_val=50000
+r_val=3.5
+t_val=7
+n_val=3
+calculated_A = compound_interest1(P_val, r_val, t_val, n_val) # Call the function
+
+print(f'The return with interest at {r_val}% after {t_val} years is Rs {calculated_A}') # Use the returned A
+
+
+
+
+
+
+
+from math import sqrt
+
+def Heron(a, b, c):
+  s = (a + b + c) / 2
+  # Check if a valid triangle can be formed
+  if s <= a or s <= b or s <= c:
+    return "Error: Not a valid triangle (sides do not satisfy triangle inequality)"
+  Area = sqrt(s * (s - a) * (s - b) * (s - c))
+  return Area
+
+a,b,c=3,7,12
+Area=Heron(a,b,c)
+print(Area)
