@@ -62,3 +62,32 @@ def Heron(a, b, c):
 a,b,c=3,7,12
 Area=Heron(a,b,c)
 print(Area)
+
+
+
+
+from cmath import sqrt as csqrt
+
+def solve_quad(a, b, c):
+  if(a==0):
+    if(b!=0):
+      x1=-c/b
+      print(f"It has only one root, {x1}")
+    else:
+      print("It has no root")
+  else:
+    d=(b**2-4*a*c)
+    if(d>0):
+      x1=(-b+sqrt(d))/(2*a)
+      x2=(-b-sqrt(d))/(2*a)
+      print(f"The roots are {x1} and {x2}")
+    elif(d==0):
+      x1=-b/(2*a)
+      print(f"It has one repeated root, {x1}")
+    else:
+      print("Roots are imaginary.")
+      x1=(-b+csqrt(d))/(2*a)
+      x2=(-b-csqrt(d))/(2*a)
+      print(f"The roots are {x1} and {x2}")
+
+solve_quad(1,-5, 9)
