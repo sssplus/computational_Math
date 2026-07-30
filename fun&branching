@@ -62,3 +62,71 @@ def Heron(a, b, c):
 a,b,c=3,7,12
 Area=Heron(a,b,c)
 print(Area)
+
+
+
+
+def investment_return(amount, age, years, rate=6.5, n=1):
+  if age >= 60:
+    returns = amount * (1 + rate/(n*100))**(n*years)
+    method = "compound interest"
+  else:
+    returns = amount * (1 + rate*years/100)
+    method = "simple interest"
+  print(f"Using {method}, the return on Rs {amount} after {years} years is Rs {returns:.2f}")
+  return returns
+
+investment_return(50000, 65, 5)
+investment_return(50000, 30, 5)
+
+
+
+
+def calculate_grade(marks):
+  avg = sum(marks)/len(marks)
+  if avg >= 90:
+    grade = 'A'
+  elif avg >= 75:
+    grade = 'B'
+  elif avg >= 60:
+    grade = 'C'
+  else:
+    grade = 'D'
+  print(f"Marks: {marks}, Average: {avg:.2f}, Grade: {grade}")
+  return grade
+
+calculate_grade([95, 88, 92, 90, 97])
+
+
+
+
+from math import pi, exp
+
+def gaussian(x, m=0, s=1):
+  return (1/sqrt(2*pi*s)) * exp(-0.5*((x-m)/s)**2)
+
+gaussian(0)
+
+
+
+
+def point_info(x1, y1):
+  if x1 == 0 and y1 == 0:
+    print(f"({x1}, {y1}) is the origin.")
+  elif y1 == 0:
+    print(f"({x1}, {y1}) lies on the x-axis.")
+  elif x1 == 0:
+    print(f"({x1}, {y1}) lies on the y-axis.")
+  elif x1 > 0 and y1 > 0:
+    print(f"({x1}, {y1}) lies in quadrant 1.")
+  elif x1 < 0 and y1 > 0:
+    print(f"({x1}, {y1}) lies in quadrant 2.")
+  elif x1 < 0 and y1 < 0:
+    print(f"({x1}, {y1}) lies in quadrant 3.")
+  else:
+    print(f"({x1}, {y1}) lies in quadrant 4.")
+  distance = sqrt((x1-1)**2 + (y1-(-1))**2)
+  print(f"Distance between ({x1}, {y1}) and (1, -1) is {distance:.4f}")
+  return distance
+
+point_info(2, 3)
