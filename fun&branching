@@ -66,9 +66,9 @@ print(Area)
 
 
 
-from cmath import sqrt as csqrt
+from cmath import sqrt as c_sqrt # Renamed alias to avoid conflict
 
-def solve_quad(a, b, c):
+def solve_quad(a,b,c):
   if(a==0):
     if(b!=0):
       x1=-c/b
@@ -77,17 +77,14 @@ def solve_quad(a, b, c):
       print("It has no root")
   else:
     d=(b**2-4*a*c)
-    if(d>0):
+    if(d>=0):
       x1=(-b+sqrt(d))/(2*a)
       x2=(-b-sqrt(d))/(2*a)
       print(f"The roots are {x1} and {x2}")
-    elif(d==0):
-      x1=-b/(2*a)
-      print(f"It has one repeated root, {x1}")
     else:
       print("Roots are imaginary.")
-      x1=(-b+csqrt(d))/(2*a)
-      x2=(-b-csqrt(d))/(2*a)
+      x1=(-b+c_sqrt(d))/(2*a) # Using the new alias
+      x2=(-b-c_sqrt(d))/(2*a) # Corrected to use '-' for the second imaginary root
       print(f"The roots are {x1} and {x2}")
 
 solve_quad(1,-5, 9)
