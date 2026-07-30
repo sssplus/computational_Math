@@ -1,3 +1,4 @@
+
 import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d import Axes3D
 
@@ -36,6 +37,14 @@ print(f'The return with interest at {r_val}% after {t_val} years is Rs {calculat
 
 
 
+
+def is_triangle(a,b,c):
+  if(a+c>b and b+c>a):
+    return True
+  else:
+    return False
+
+is_triangle(5,7,12)
 
 
 
